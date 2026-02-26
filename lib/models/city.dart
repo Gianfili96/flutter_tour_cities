@@ -1,9 +1,19 @@
 class City {
-  // Scrivi le variabili della classe
-
   const City({
-    // Scrivi qui le variabili del costruttore
+    required this.cityName,
+    required this.lat,
+    required this.lng,
+    required this.cityDesc,
+    required this.imgUrl,
+    required this.gallery,
   });
+
+  final String cityName;
+  final double lat;
+  final double lng;
+  final String cityDesc;
+  final String imgUrl;
+  final List<String> gallery;
 
   factory City.fromJson(Map<String, dynamic> json) {
     return City(
@@ -14,6 +24,17 @@ class City {
       imgUrl: json['imgUrl'] as String,
       gallery: List<String>.from(json['gallery'] as List),
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'cityName': cityName,
+      'lat': lat,
+      'lng': lng,
+      'cityDesc': cityDesc,
+      'imgUrl': imgUrl,
+      'gallery': gallery,
+    };
   }
 }
 
